@@ -1,0 +1,24 @@
+.Footer {}
+
+.ancor{
+
+margin: 0.55rem 0.55rem;
+color: #9CA3AF;
+font-size: 0.875rem; 
+transition-property: color;         
+transition-duration: 150ms;
+transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.credit{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.50rem 0.50rem;
+  color: #7e8693;
+  font-size: 0.875rem; 
+}
+
+.ancor:hover {
+  color: #FEF08A;
+}

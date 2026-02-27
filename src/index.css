@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+a.active{
+    @apply text-teal-600 hover:text-teal-700 underline
+}
+
+.row{
+    @apply flex flex-wrap -mx-4
+}
+
+@font-face {
+  font-family: 'exo';
+  src: url('./assets/fonts/Exo/static/Exo-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}

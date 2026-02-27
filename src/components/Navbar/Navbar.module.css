@@ -1,0 +1,27 @@
+.Navbar {
+    background-color: white;
+}
+
+.myLink {
+  font-family: 'family-exo', sans-serif; /* الخط */
+  font-size: 1.1rem; /* text-base ≈ 16px */
+  font-weight: 500; /* font-medium */
+  color: black; /* text-black */
+  transition: all 0.3s ease; /* transition-all */
+
+}
+
+.myLink:hover {
+  color: red !important; /* hover:!text-red-700 */
+}
+
+.myLink:active{
+  color: red !important ;
+  text-decoration: none;
+  
+}
+
+.noUnderline{
+    text-decoration: none !important;
+    color: rgba(128, 128, 128, 0.89);
+}
