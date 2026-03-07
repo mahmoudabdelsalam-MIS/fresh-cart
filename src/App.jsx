@@ -31,7 +31,7 @@ import CallBack from "./components/CallBack/CallBack";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import AuthContextProvider, { AuthContext } from "./context/authContext";
-import Protect from "./components/protect/Protect";
+import Protect from "./components/Protect/Protect";
 import ProductDetails from "./components/ProductDetails/ProductDetails";
 import CartContextProvider from "./context/CartContext";
 import WishListContextProvider from "./context/WishListContext";
