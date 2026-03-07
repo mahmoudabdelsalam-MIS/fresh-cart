@@ -16,7 +16,7 @@ import Checkout from "./components/Checkout/Checkout";
 import AllOrders from "./components/AllOrders/AllOrders";
 import BrandDetails from "./components/BrandDetails/BrandDetails";
 import Support from "./components/Support/Support";
-import Terms from "./components/terms/terms";
+import Terms from "./components/Terms/Terms";
 import Policy from "./components/Policy/Policy";
 import ForgetPassword from "./components/ForgetPassword/ForgetPassword";
 
