@@ -168,7 +168,7 @@ export default function Nav() {
         </div>
         
         <Navbar.Link>
-        <p onClick={handleLogout} className={`${classes.myLink} text-lg shadow-md text-center cursor-pointer !no-underline bg-orange-500  sm:px-5 lg:px-9 py-2 text-white rounded-lg hover:bg-orange-600 transition-all`}>Logout</p>
+        <Link to={"/login"} onClick={handleLogout} className={`${classes.myLink} text-lg shadow-md text-center cursor-pointer !no-underline bg-orange-500  sm:px-5 lg:px-9 py-2 text-white rounded-lg hover:bg-orange-600 transition-all`}>Logout</Link>
         </Navbar.Link>
         </div>
           </>
