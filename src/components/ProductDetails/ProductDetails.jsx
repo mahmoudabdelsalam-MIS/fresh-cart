@@ -16,14 +16,23 @@ import { CiDeliveryTruck , CiChat1 } from 'react-icons/ci';
 import { Progress } from "flowbite-react";
 import { MdDashboard } from "react-icons/md";
 import Products from '../Products/Products'
+import { WishListContext } from '../../context/WishListContext'
+import { motion, stagger } from "framer-motion";
 
 
 export default function ProductDetails() {
-
+  const {addToCart} = useContext(CartContext) 
+  const {addToWishList ,removeFromWish , wishList } = useContext(WishListContext)
   const [productDetails , setProductsDetails] = useState({})
+  const isInWishList = Array.isArray(wishList) &&
+  wishList.some(item => item._id === productDetails._id);
   const [error , seError] = useState()
   const [isloading , setIsLoading] = useState(false)
-  const {addToCart} = useContext(CartContext) 
+
+    const [mainImage, setMainImage] = useState(
+    productDetails?.images?.[0]
+  );
+
 
   const {id} = useParams()
 
@@ -81,6 +90,12 @@ export default function ProductDetails() {
     }
     } , [productDetails])
 
+    useEffect(() => {
+  if (productDetails?.images?.length > 0) {
+    setMainImage(productDetails.images[0]);
+  }
+}, [productDetails]);
+
 
   return (
       <>
@@ -94,33 +109,47 @@ export default function ProductDetails() {
           error ? <div className="alert alert-error">{error}</div>
           :
         <>
-        <div className="flex gap-8 items-start">
-          <div className="w-1/4 border p-4 rounded-xl border-white/20 shadow-sm sticky top-4 ">
-          <Slider {...settings}>
-            {
-              productDetails?.images?.map((src , index)=> 
-                 <img key = {index} src={src} alt={productDetails.title}/>)
-            }
-    </Slider>
+        <div className="flex flex-col lg:flex-row gap-8 items-start">
+          
+          <motion.div 
+          initial={{opacity:0 , x:-20}}
+          whileInView={{opacity:1 , x:0}}
+          transition={{duration:0.5}}
+          viewport={{ once: true }}
+          className="w-full lg:w-1/4 border p-4 rounded-xl border-white/20 shadow-sm lg:sticky top-4 ">
+            <div className="mb-4">
+        <img
+          src={mainImage}
+          alt="main"
+          className="w-full h-96 object-cover rounded-lg"
+        />
+      </div>
             <div className=''>
               <Slider {...settings2}>
                 { data &&
                   productDetails?.images?.map((img , index) =>(
                     <div className='px-2 py-2' key={index}>
-                      <img className='h-24 w-full object-cover rounded-lg' src={img} alt="" />
+                      <img
+                      onClick={() => setMainImage(img)}
+                      className='h-24 w-full object-cover rounded-lg' src={img} alt="" />
                     </div>
                   ))
                 }
               </Slider>
             </div>
-          </div>
-          <div className='w-3/4 shadow-sm rounded-xl p-6'>
+          </motion.div>
+          <motion.div 
+          initial={{opacity:0 , x:20}}
+          whileInView={{opacity:1 , x:0}}
+          transition={{duration:0.5}}
+          viewport={{ once: true }}
+          className='w-full lg:w-3/4 shadow-sm rounded-xl p-6'>
             
               <div className='flex flex-wrap items-center gap-3'>
               <p className='px-3 py-1.5 text-sm text-emerald-800 rounded-full bg-emerald-100 hover:bg-emerald-200 transition-all'>{productDetails?.category?.name}</p>
               <p className='px-3 py-1.5 text-sm text-emerald-800 rounded-full bg-gray-100 hover:bg-gray-200 transition-all'>{productDetails?.brand?.name}</p>
             </div>
-              <h1 className='text-3xl font-extrabold py-3'>Woman Shawl</h1>
+              <h1 className='text-3xl font-extrabold py-3'>{productDetails.title}</h1>
               <div className='flex flex-wrap items-center'>
                 <p></p>
                 <p>{productDetails?.ratingsAverage} (<span>{productDetails?.ratingsQuantity} reviews</span>) </p>
@@ -151,8 +180,10 @@ export default function ProductDetails() {
               </div>
               
               <div className='flex items-center gap-2 py-3'>
-                <button className='flex items-center gap-2 justify-center py-2.5 border-2 hover:border-orange-400 transition-all rounded-2xl w-full '>
-                  <i class="fa-regular text-lg fa-heart"></i>
+                <button
+                  onClick={()=> isInWishList ? removeFromWish(productDetails._id) : addToWishList(productDetails._id)}
+                  className={`${isInWishList && "text-red-600 bg-red-50 border-red-200"} flex items-center gap-2 justify-center py-2.5 border-2 hover:border-orange-400 transition-all rounded-2xl w-full `}>
+                  <i class={`fa-heart ${isInWishList ? "fa-solid text-red-500" : "fa-regular"} text-lg `}></i>
                   <p className='font-bold'>Add To Wishlist</p>
                 </button>
                 <button className='flex items-center gap-2 justify-center py-3 px-3 border-2 hover:border-orange-400 transition-all rounded-2xl  '>
@@ -193,7 +224,7 @@ export default function ProductDetails() {
                 </div>
               </div>
               </div>
-          </div>
+          </motion.div>
         </div>
         <div className='py-10 px-1'>
 

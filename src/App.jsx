@@ -18,6 +18,10 @@ import BrandDetails from "./components/BrandDetails/BrandDetails";
 import Support from "./components/Support/Support";
 import Terms from "./components/terms/terms";
 import Policy from "./components/Policy/Policy";
+import ForgetPassword from "./components/ForgetPassword/ForgetPassword";
+
+import WishList from "./components/WishList/WishList";
+
 
 
 
@@ -30,6 +34,7 @@ import AuthContextProvider, { AuthContext } from "./context/authContext";
 import Protect from "./components/protect/Protect";
 import ProductDetails from "./components/ProductDetails/ProductDetails";
 import CartContextProvider from "./context/CartContext";
+import WishListContextProvider from "./context/WishListContext";
 import { Offline, Online } from "react-detect-offline";
 
 const router = createBrowserRouter([
@@ -55,19 +60,27 @@ const router = createBrowserRouter([
         ),
       },
       {
+        path: "forgetPassword",
+        element: (
+
+            <ForgetPassword />
+
+        ),
+      },
+      {
         path: "Terms",
         element: (
-          <Protect>
+          
             <Terms />
-          </Protect>
+          
         ),
       },
       {
         path: "Policy",
         element: (
-          <Protect>
+          
             <Policy />
-          </Protect>
+          
         ),
       },
       {
@@ -160,6 +173,14 @@ const router = createBrowserRouter([
         ),
       },
       {
+        path: "wishlist",
+        element: (
+          <Protect>
+            <WishList />
+          </Protect>
+        ),
+      },
+      {
         path: "callback",
         element: (
           <Protect>
@@ -182,6 +203,7 @@ function App() {
     <AuthContextProvider>
       <QueryClientProvider client={queryClient}>
       <CartContextProvider>
+        <WishListContextProvider>
         <HelmetProvider>
           {/* <Online>
             <div className="fixed bottom-4 right-4 flex items-center p-4 mb-4 text-sm text-red-700 rounded-lg bg-red-100">
@@ -235,7 +257,8 @@ function App() {
           </Offline>
           <RouterProvider router={router} />
         </HelmetProvider>
-        <ToastContainer />
+        <ToastContainer position="top-right" autoClose={1500} style={{top:"70px"}}/>
+        </WishListContextProvider>
       </CartContextProvider>
       </QueryClientProvider>
     </AuthContextProvider>

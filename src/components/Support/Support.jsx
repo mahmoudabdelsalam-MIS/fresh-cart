@@ -3,6 +3,8 @@ import classes from './support.module.css'
 import PageHeader from '../PageHeader/PageHeader'
 import { Link } from 'react-router-dom'
 import { Button } from 'flowbite-react'
+import { motion, stagger } from "framer-motion";
+
 
 export default function support() {
   const [loading, setLoading] = useState(false);
@@ -20,6 +22,24 @@ export default function support() {
     }, 2000); // 2 ثانية
   };
   
+    const container = {
+      hidden:{},
+      show:{
+        transition:{
+          staggerChildren: 0.3
+        }
+      }
+    }
+    const item ={
+      hidden:{opacity:0 ,  x:-40},
+      show:{opacity:1 , x:0,
+        transition: { duration: 0.5 }
+      },
+      
+
+    }
+
+
   return (
     <div>
       <>
@@ -27,15 +47,15 @@ export default function support() {
         
             <PageHeader
             title='Contact Us'
-            subTitle='Explore our complete product collection'
+            subTitle="We'd love to hear from you Get in touch with our team."
             icon={<i class="fa-solid fa-headset"></i>}
             colors='bg-gradient-to-br from-green-800 via-red-400 to-green-400'
             />
        
         <div className="containter mx-auto px-4 py-6">
         <div className='grid grid-cols-1 lg:grid-cols-3 gap-8'>
-          <div className='col-span-1 '>
-            <div className='flex shadow-sm my-4 bg-white border border-gray-50   rounded-2xl px-4 py-4'>
+          <motion.div variants={container} initial="hidden" whileInView="show" className='col-span-1 '>
+            <motion.div variants={item}  className='flex shadow-sm my-4 bg-white border border-gray-50   rounded-2xl px-4 py-4'>
               <div className='flex justify-center items-center w-12 h-12 bg-green-100 rounded-2xl'>
                 <i class="fa-solid text-green-600 text-xl fa-phone"></i>
               </div>
@@ -44,9 +64,9 @@ export default function support() {
                 <p className='py-1 text-sm text-gray-500'>Mon-Fri from 8am to 6pm</p>
                 <a className='text-green-600 font-bold' href="tel:+1 (800) 123-4567">+1 (800) 123-4567</a>
               </div>
-            </div>
+            </motion.div>
 
-            <div className='flex shadow-sm my-4 bg-white border border-gray-50   rounded-2xl px-4 py-4'>
+            <motion.div variants={item}  className='flex shadow-sm my-4 bg-white border border-gray-50   rounded-2xl px-4 py-4'>
               <div className='flex justify-center items-center w-12 h-12 bg-green-100 rounded-2xl'>
                 <i class="fa-solid text-green-600 text-xl fa-envelope"></i>
               </div>
@@ -55,9 +75,9 @@ export default function support() {
                 <p className='py-1 text-sm text-gray-500'>We'll respond within 24 hours</p>
                 <a className='text-green-600 font-bold' href="tel:+1 (800) 123-4567">support@freshcart.com</a>
               </div>
-            </div>
+            </motion.div>
 
-            <div className='flex shadow-sm my-4 bg-white border border-gray-50   rounded-2xl px-4 py-4'>
+            <motion.div variants={item}  className='flex shadow-sm my-4 bg-white border border-gray-50   rounded-2xl px-4 py-4'>
               <div className='flex justify-center items-center w-12 h-12 bg-green-100 rounded-2xl'>
                 <i class="fa-solid text-green-600 text-xl fa-location-dot"></i>
               </div>
@@ -66,9 +86,9 @@ export default function support() {
                 <p className='py-1 text-sm text-gray-500'>123 Commerce Street New York, NY 10001</p>
                 <a className='text-green-600' href="tel:+1 (800) 123-4567">United States</a>
               </div>
-            </div>
+            </motion.div>
 
-            <div className='flex shadow-sm my-4 bg-white border border-gray-50   rounded-2xl px-4 py-4'>
+            <motion.div variants={item}  className='flex shadow-sm my-4 bg-white border border-gray-50   rounded-2xl px-4 py-4'>
               <div className='flex justify-center items-center w-12 h-12 bg-green-100 rounded-2xl'>
                 <i class="fa-solid text-green-600 text-xl fa-clock"></i>
               </div>
@@ -80,9 +100,9 @@ export default function support() {
 
                 
               </div>
-            </div>
+            </motion.div>
 
-            <div className=' shadow-sm my-4 bg-white border border-gray-50 rounded-2xl px-4 py-4'>
+            <motion.div variants={item}  className=' shadow-sm my-4 bg-white border border-gray-50 rounded-2xl px-4 py-4'>
               
                 <h3 className='font-bold mb-4'>Follow Us</h3>
               
@@ -108,14 +128,18 @@ export default function support() {
 
                 
               
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
 
 
 
           <div className='col-span-2 mt-4'>
-            <div className='bg-white rounded-xl p-6 lg:p-8 shadow-sm'>
+            <motion.div
+            initial={{opacity:0 , y:-40}}
+            whileInView={{opacity:1 , y:0}}
+            transition={{duration:0.5}}
+            className='bg-white rounded-xl p-6 lg:p-8 shadow-sm'>
               <div className='flex items-center mb-6 gap-3'>
                 <div className='flex justify-center items-center w-12 h-12 bg-green-100 rounded-2xl'>
                 <i class="fa-solid text-green-600 text-xl fa-phone"></i>
@@ -178,9 +202,13 @@ export default function support() {
       )}
               </form>
               
-            </div>
+            </motion.div>
 
-            <div className='flex shadow-sm my-4 bg-green-50   rounded-2xl px-4 py-4'>
+            <motion.div
+            initial={{opacity:0 , y:40}}
+            whileInView={{opacity:1 , y:0}}
+            transition={{duration:0.5}}
+            className='flex shadow-sm my-4 bg-green-50   rounded-2xl px-4 py-4'>
               <div className='flex justify-center items-center w-12 h-12 bg-white rounded-2xl'>
                 <i class="fa-solid text-green-600 text-xl fa-circle-question"></i>
               </div>
@@ -189,7 +217,7 @@ export default function support() {
                 <p className='py-2 text-sm text-gray-500'>Check out our Help Center for frequently asked questions about orders, shipping, returns, and more.</p>
                 <Link to={"helpCenter"} className='text-green-600 font-bold'>Visit Help Center →</Link>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
         </div>

@@ -4,9 +4,9 @@ import Slider from "react-slick";
 import img1 from "../../assets/images/grocery-banner-2.jpeg"
 import img2 from "../../assets/images/grocery-banner.png"
 
-import slide1 from "../../assets/images/slider-image-1.jpeg"
-import slide2 from "../../assets/images/slider-image-2.jpeg"
-import slide3 from "../../assets/images/slider-image-3.jpeg"
+import slide1 from "../../assets/images/electronics3.jpg"
+import slide2 from "../../assets/images/clothes4.jpg"
+import slide3 from "../../assets/images/clothes2.jpg"
 import NextArrow from "../NextArrow/NextArrow"
 import PrevArrow from "../PrevArrow/PrevArrow"
 import { motion, stagger } from "framer-motion";
@@ -83,7 +83,7 @@ export default function MainSlider() {
                   {images.map((img , index)=>(
                     <div key={index} className='relative w-full font-exo'>
                     <img  className='h-[400px] w-full' src={img.src} alt={img.label} />
-                    <div className='absolute inset-0 h-full w-full p-4 bg-gradient-to-r from-green-500/90 to-green-400/50 flex flex-col justify-center items-center text-white'>
+                    <div className='absolute inset-0 h-full w-full p-4 bg-gradient-to-r from-orange-300/90 to-orange-50/50 flex flex-col justify-center items-center text-white'>
                     <motion.div variants={container} initial={"hidden"} whileInView={"show"} className='container h-full content-center p-16'>
                       <motion.h2 variants={item} className='text-white font-bold text-3xl mb-3 max-w-96'>{img.head}</motion.h2>
                       <motion.p  variants={item}  className='mb-3 font-extralight'>{img.paragraph}</motion.p>

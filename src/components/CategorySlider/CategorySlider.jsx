@@ -2,7 +2,7 @@ import React from 'react'
 import classes from './categorySlider.module.css'
 import axios from 'axios'
 import { useEffect , useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import Slider from "react-slick";
 
 export default function CategorySlider() {
@@ -59,10 +59,10 @@ export default function CategorySlider() {
               <div className='grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5  gap-6 cursor-pointer'>
                 {
                 categories.map((category) => (
-                  <div className='flex items-center justify-center flex-col shadow-md hover:shadow-lg transition-shadow rounded-lg' key={category.id}>
+                  <Link to={`/products?category=${category._id}`} className='flex items-center justify-center flex-col shadow-md hover:shadow-lg transition-shadow rounded-lg' key={category.id}>
                 <img className={` ${classes.CategoryImage} w-20 h-20 object-fill rounded-full`} src={category.image} alt="" />
                 <h2 className='mt-3'>{category.name}</h2>
-                </div>
+                </Link>
                 ))
               }
               </div>

@@ -8,17 +8,24 @@ import { AuthContext } from "../../context/authContext";
 import ProductDetails from "../ProductDetails/ProductDetails";
 import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
+import { motion, stagger } from "framer-motion";
 import axios from "axios";
 
 export default function Cart() {
-  const { cartDetails, removeFromCart, updateCart, clearCart } = useContext(CartContext);
+  const { cartDetails, removeFromCart, updateCart, clearCart , numOfCartItems} = useContext(CartContext);
+  const {authToken} = useContext(AuthContext)
+  console.log(cartDetails);
+  console.log(authToken);
+
+  
+  
 
   async function removeProductFromCart(productId) {
     const res = await removeFromCart(productId);
     if (res.status === "success") {
-      toast.success("product count updated suuceffly");
+      toast.success("product Removed sucessfully");
     } else {
-      toast.dark("faild to update");
+      toast.dark("Faild to Remove");
     }
   }
   
@@ -26,86 +33,62 @@ export default function Cart() {
   async function updateQuantity(productId, count) {
     const res = await updateCart(productId, count);
     if (res.status === "success") {
-      toast.success("product removed suuceffly");
+      toast.success("product added successfully");
     } else {
-      toast.dark("faild to remove");
+      toast.dark("Faild to add Product");
     }
   }
 
   useEffect(() => {
     document.title = 'cart page'
-  } , [])
+  } , [cartDetails])//يرندر الكمبوننت كل ما الكارت ديتيلز تتغير اة كل ما يحصل اي تغيير ف الكارت
 
   return (
     <div>
       <>
-        <section className="py-20">
-          <div className="container mx-auto px-3">
-            <h2 className="text-3xl font-semibold">cart</h2>
+        <section className="font-exo">
+          <div className="py-10 px-3">
+            
 
             {cartDetails && cartDetails.products.length > 0 ? (//لو ف منتجات ف الكارت
-              <div className="space-y-4">
-                <button
-                  onClick={clearCart}
-                  type="button"
-                  className="text-white bg-red-600 hover:bg-red-700 focus:ring-4 focus:ring-red-300 shadow-sm font-medium rounded-lg text-sm px-4 py-2.5 focus:outline-none"
-                >
-                  <i className="fa-solid fa-trash"></i>
-                </button>
-                <div className="flex justify-end">
-                  <h3 className="text-lg">
-                    total proce :
-                    <span className="text-green-500">
-                      {cartDetails.totalCartPrice}
-                    </span>
-                  </h3>
+              <div className="space-y-2">
+                <div className="flex items-center ">
+                  <div className="flex items-center justify-center  w-12 h-12 bg-orange-500 text-white rounded-xl">
+                    <i class="fa-solid text-3xl fa-cart-shopping"></i>
+                  </div>
+                  <h2 className="font-bold pl-3 text-3xl">Shopping Cart</h2>
                 </div>
-                <div className="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
-                  <table className="w-full text-sm text-left rtl:text-right text-body">
-                    <thead className="text-sm text-body bg-neutral-secondary-medium border-b border-default-medium">
-                      <tr>
-                        <th scope="col" className="px-16 py-3">
-                          <span className="sr-only">Image</span>
-                        </th>
-                        <th scope="col" className="px-6 py-3 font-medium">
-                          Product
-                        </th>
-                        <th scope="col" className="px-6 py-3 font-medium">
-                          Qty
-                        </th>
-                        <th scope="col" className="px-6 py-3 font-medium">
-                          Price
-                        </th>
-                        <th scope="col" className="px-6 py-3 font-medium">
-                          Action
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {cartDetails.products.map((product) => (
-                        <tr
-                          key={product.id}
-                          className="bg-neutral-primary-soft border-b border-default hover:bg-neutral-secondary-medium"
-                        >
-                          <td className="p-4">
-                            <img
+                <p className="text-gray-500 font-semibold">You have <span className="text-orange-400">{numOfCartItems} items</span> in your cart</p>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                  <div className="lg:col-span-2 ">
+                    <div className="space-y-4">
+                      {cartDetails.products.map((product)=>(
+                        <motion.div 
+                          initial={{opacity:0 , x:-20}}
+                          whileInView={{opacity:1 , x:0}}
+                          transition={{duration:0.5}}
+                          viewport={{ once: true }}
+                          className="p-4 bg-white border-1 border-gray-200 shadow-md rounded-2xl" key={product.id}>
+                          <div className="flex gap-4 sm:gap-6">
+                            <Link to={`/product-details/${product.product._id}/${product.product.category._id}`}  className="relative shrink-0 group">
+                            <div className="flex items-center w-24 h-24 sm:w-32 sm:h-32 overflow-hidden bg-gray-50 p-6 rounded-2xl ">
+                              <img
+                              className="group-hover:scale-105 transition-all"
                               src={product.product.imageCover}
-                              className="w-16 md:w-24 max-w-full max-h-full"
-                              alt={product.product.title}
-                            />
-                          </td>
-                          <td className="px-6 py-4 font-semibold text-heading">
-                            {product.product.title}
-                          </td>
-                          <td className="px-6 py-4">
-                            <form className="max-w-xs mx-auto">
-                              <label
-                                htmlFor="counter-input-1"
-                                className="sr-only"
-                              >
-                                Choose quantity:
-                              </label>
-                              <div className="relative flex items-center">
+                              alt={product.product.imageCover} />
+                              </div>
+                            </Link>
+                            <div className="flex w-full flex-col items-start gap-3">
+                              
+                              <Link to={`/product-details/${product.product._id}/${product.product.category._id}`}  className="font-semibold text-lg hover:text-red-600 transition-all cursor-pointer">{product.product.title}</Link>
+                              <div className="rounded-full bg-green-100 text-green-600 font-medium text-xs   px-2.5 py-1 ">
+                                <p>{product.product.category.name}</p>
+                              </div>
+                              <p className="font-bold text-xl text-orange-500">{product.price} EGP</p>
+                              <div className="flex  justify-between w-full">
+
+                              <div className="flex items-center bg-gray-50 rounded-xl p-1 border-1 border-gray-200">
+
                                 <button
                                   onClick={() =>
                                     updateQuantity(
@@ -116,10 +99,10 @@ export default function Cart() {
                                   type="button"
                                   id="decrement-button-1"
                                   data-input-counter-decrement="counter-input-1"
-                                  className="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary rounded-full text-sm focus:outline-none h-6 w-6"
+                                  className="flex items-center justify-center w-8 h-8  bg-white rounded-lg border-1 roder-gray-200 shadow-md"
                                 >
                                   <svg
-                                    className="w-3 h-3 text-heading"
+                                    className="w-4 h-4 font-bold text-gray-400  "
                                     aria-hidden="true"
                                     xmlns="http://www.w3.org/2000/svg"
                                     width="24"
@@ -133,10 +116,11 @@ export default function Cart() {
                                       strokeLinejoin="round"
                                       strokeWidth="2"
                                       d="M5 12h14"
-                                    />
-                                  </svg>
+                                    /></svg>
                                 </button>
-                                <span>{product.count}</span>
+
+                                <span className="font-bold text-lg px-4 ">{product.count}</span>
+
                                 <button
                                   onClick={() =>
                                     updateQuantity(
@@ -147,10 +131,10 @@ export default function Cart() {
                                   type="button"
                                   id="increment-button-1"
                                   data-input-counter-increment="counter-input-1"
-                                  className="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary rounded-full text-sm focus:outline-none h-6 w-6"
+                                  className="flex items-center justify-center bg-orange-500 rounded-lg w-8 h-8 shadow-md border-1 border-gray-200"
                                 >
                                   <svg
-                                    className="w-3 h-3 text-heading"
+                                    className="w-4 h-4 text-white"
                                     aria-hidden="true"
                                     xmlns="http://www.w3.org/2000/svg"
                                     width="24"
@@ -167,44 +151,133 @@ export default function Cart() {
                                     />
                                   </svg>
                                 </button>
+
                               </div>
-                            </form>
-                          </td>
-                          <td className="px-6 py-4 font-semibold text-heading">
-                            ${product.price * product.count} EGP
-                          </td>
-                          <td className="px-6 py-4">
-                            <button
-                              onClick={() =>
-                                removeProductFromCart(product.product.id)
-                              }
-                              href="#"
-                              className="font-medium text-fg-danger hover:underline"
-                            >
-                              Remove
-                            </button>
-                          </td>
-                        </tr>
+
+                              <div className="flex items-center">
+                                <div className="">
+                                  <div
+                                  ><p className="text-right text-xs font-semibold text-gray-400">tottal</p>
+                                  </div>
+                                  <div>
+                                    <p><span className="text-2xl font-extrabold ">{product.price*product.count}</span> <span className="text-right text-xs text-gray-400 font-semibold">EGP</span></p>
+                                    
+                                  </div>
+                                  
+                                </div>
+                                  <button
+                                  onClick={()=>{
+                                    removeProductFromCart(product.product.id)
+                                  }}
+                                  type="button"
+                                  className="flex items-center justify-center w-10 h-10 rounded-lg text-white bg-orange-500 ml-3">
+                                  <i class="fa-solid text-xl fa-trash"></i>
+                                  </button>
+                              </div>
+
+                              </div>
+                            </div>
+                          </div>
+                        </motion.div>
                       ))}
-                    </tbody>
-                  </table>
+                    </div>
+                    <div className="py-4">
+                      <hr className="text-gray-400" />
+                      <div className="flex justify-between items-center py-3">
+                        <Link className="text-orange-500/80 font-semibold hover:text-orange-600/80 transition-all" to={"/"}>← Continue Shopping</Link>
+                        <div className="flex items-center font-bold gap-2 text-gray-400">
+                          <i class="fa-solid fa-trash"></i>
+                          <button
+                          onClick={clearCart}
+                          type="button"
+                          
+                          >Clear all Items</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <motion.div 
+                  initial={{opacity:0 , x:20}}
+                  whileInView={{opacity:1 , x:0}}
+                  transition={{duration:0.5}}
+                  viewport={{ once: true }}
+                  className="lg:col-span-1">
+                    <div className="bg-white rounded-2xl shadow-md border-1 border-gray-100 overflow-hidden sticky top-4">
+                      <div className="bg-gray-900 p-3">
+                        <h2 className="text-white font-bold text-xl">Order Summary</h2>
+                      </div>
+                      <div className="p-3 ">
+                      <div className="flex items-center justify-between">
+                        <h4 className="text-gray-700 font-normal ">Subtotal (<span>{numOfCartItems}</span> items)</h4>
+                        <p className="text-gray-700 font-semibold text-lg">{cartDetails.totalCartPrice} EGP</p>
+                        </div>
+                        <div className="flex items-center justify-between py-2 border-b-2 border-gray-200">
+                        <h4 className="text-gray-700 font-normal ">Shipping</h4>
+                        <p className="text-orange-500 ">Calculated at checkout</p>
+                        </div>
+                      </div>
+                      <div className="px-3">
+                      <div className="flex items-center justify-between ">
+                        <h4 className="text-gray-700 font-bold text-xl ">Estimated Total</h4>
+                        <p className="text-gray-700 font-semibold text-lg ">{cartDetails.totalCartPrice} EGP</p>
+                        
+                        </div >
+                        <div className="border-b-2 border-gray-200">
+                        <div className="w-full flex justify-center pb-2 pt-3 px-4 ">
+                        {authToken ? (
+                          <Link
+                          className="btn w-full font-bold hover:bg-orange-600 bg-orange-500 rounded-xl px-10 text-white py-2.5"
+                          to="/checkout"
+                          > 
+                          Checkout
+                          </Link>
+                        ) : (<>
+                          <Link
+                          className="btn w-full font-bold hover:bg-orange-600 bg-orange-500 rounded-xl px-10 text-white py-2.5"
+                          to="/login"
+                          > 
+                          <i class="fa-solid fa-user"></i>
+                          Login To Checkout
+                          </Link>
+                          
+                          </>
+                        )}
+                        </div>
+                        <p className="text-center text-xs pb-3  text-gray-400">Don't have an account? <Link to={"/register"} className="text-orange-500">Sign UP</Link></p>
+                        </div>
+                          <div className="flex flex-col text-xs text-gray-500 gap-2 py-3">
+                          <p>✓ Your cart items will be saved</p>
+                          <p>✓ Track your orders easily</p>
+                          <p>✓ Access exclusive member deals</p>
+                          </div>
+                        </div>
+                    </div>
+                  </motion.div>
                 </div>
-                <Link
-                  className="bg-green-600 block text-center text-white px-4 py-2 rounded  hover:bg-green-700 w-40 m-auto mt-2"
-                  to="/checkout"
-                >
-                  CheckOut
-                </Link>
+                
+                
               </div>
             ) : (//لو مفيش منتجات ف الكارت
-              <div
-                className="p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft"
-                role="alert"
-              >
-                <span className="font-medium">Danger alert!</span> Thare no
-                items in cart , you can start shopping from{" "}
-                <Link to={"/"}>here</Link>
+              <section className={`{${classes.notFound}}`}>
+              <div className="py-5 px-3">
+                  <div className=' flex justify-center items-center py-4'>
+                    <div className='relative text-orange-500 w-56 h-32 p rounded-lg bg-gradient-to-tl from-red-100/50   to-orange-50 shadow-md border-1 border-orange-200 flex justify-center items-center'>
+                      <i class="fa-solid text-7xl fa-cart-shopping"></i>
+                    </div>
+                    </div>
+                    <div className=' bg-white rounded-md flex flex-col items-center justify-center'>
+                      <p className='text-5xl font-extrabold text-center py-4'>Oops! Cart is Empty</p>
+                      <p className='text-2xl font-bold text-gray-400'>Go explore our products and find something you love!</p>
+                    </div>    
+                    <div className='flex justify-center items-center py-4'>
+                      <Link to={"/"} className='btn group py-3 px-10 rounded-lg bg-orange-500 hover:bg-orange-600 mx-6 transition-all hover:scale-105 text-white font-bold'> <i class="fa-solid group-hover:-translate-y-1 transition-all pr-6 fa-house"></i>  Go To HomePage</Link>
+                      <Link to={"/products"}  className='btn group py-3 px-10 rounded-lg bg-black border-1 hover:bg-gray-200 transition-all hover:scale-105 text-white font-bold'> <i class="fa-solid group-hover:-translate-x-1 transition-all fa-arrow-left"></i>  Go To Products</Link>
+      
+                    </div>
+                  
               </div>
+                    </section>
             )}
           </div>
         </section>

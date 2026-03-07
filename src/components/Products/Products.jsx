@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'  
+import React, { useEffect, useMemo, useState } from 'react'  
 import classes from './products.module.css'
 import axios from 'axios';
 import useFetch from '../../hooks/useFetch';
@@ -13,16 +13,21 @@ import useReactQuery from '../../hooks/useReactQuery';
 export default function Products() {  
 
   
-  const [searchParams] = useSearchParams(window.location.search);
+  const [searchParams] = useSearchParams();
   const categoryId = searchParams.get("category")
   const  brandId  = searchParams.get("brand");
-  let url = "https://ecommerce.routemisr.com/api/v1/products"
-  
+  const url = useMemo(() => {
+    let baseUrl = "https://ecommerce.routemisr.com/api/v1/products"
+
     if (categoryId) {
-      url += `?category=${categoryId}`
+      return `${baseUrl}?category=${categoryId}`
     } else if (brandId){
-      url += `?brand=${brandId}`
+      return `${baseUrl}?brand=${brandId}`
     }
+    return baseUrl
+  },[categoryId, brandId]) 
+  
+    
 
    const { data, error, isLoading, isError } = useReactQuery(url)
 
@@ -41,7 +46,7 @@ export default function Products() {
       <>
       <section className={classes.products}>
         <div className="container mx-auto px-3">
-
+          
           {isLoading && (
               <div className="flex items-center justify-center text-center">
                 <i className="fas fa-spinner fa-spin fa-10x"></i>

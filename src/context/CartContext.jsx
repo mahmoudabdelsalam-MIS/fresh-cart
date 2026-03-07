@@ -12,9 +12,36 @@ export default function CartContextProvider({ children }) {
   const [cartId, setCartId] = useState(null);
   const [userId, setUserId] = useState(null);
   const API_URL = "https://ecommerce.routemisr.com/api/v1/cart";
-  const headers = {
-    token: authToken,
-  };
+  const extractUserIdFromToken = (token) =>{
+    if (!token) return null 
+      try {
+        const base64Url = token.split('.')[1];
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+         const decodedToken = JSON.parse(atob(base64));
+         console.log("🔓 Decoded Token:", decodedToken);
+         return decodedToken.id || decodedToken.userId || decodedToken._id || decodedToken.sub;
+      } catch (error) {
+         console.log("Error decoding token:", error);
+        return null;
+      }
+    
+  }
+
+  useEffect(() => {
+    if (authToken) {
+      const idFromToken = extractUserIdFromToken(authToken);
+      if (idFromToken) {
+        setUserId(idFromToken);
+        console.log("User ID from token:", idFromToken);
+      }
+    } else {
+      setUserId(null);
+    }
+  }, [authToken]);
+
+ const headers = authToken ? { token: authToken } : null;
+  
+  
 
   async function getCartDetails() {
     try {
@@ -24,8 +51,14 @@ export default function CartContextProvider({ children }) {
         setNumOfCartItems(data.numOfCartItems);
         setCartDetails(data.data);
         setCartId(data.cartId);
-        setUserId(data.data.cartOwner);
         
+        
+        const newUserId = data.data.cartOwner;
+        setUserId(newUserId); 
+        console.log("User ID set to:", newUserId);
+        console.log("🔍 Data.data:", data.data)
+
+console.log("🔑 Keys in data.data:", Object.keys(data.data || {}))
       }
       return data;
     } catch (error) {
@@ -41,7 +74,7 @@ export default function CartContextProvider({ children }) {
         await getCartDetails();
       }
 
-      console.log(data);
+      
       return data;
     } catch (error) {
       console.log(error);
@@ -59,7 +92,7 @@ export default function CartContextProvider({ children }) {
         setNumOfCartItems(data.numOfCartItems);
         setCartDetails(data.data);
         setCartId(data.cartId);
-        setUserId(data.data.cartOwner);
+        //setUserId(data.data.cartOwner);
       }
       return data;
     } catch (error) {
@@ -79,7 +112,7 @@ export default function CartContextProvider({ children }) {
         setNumOfCartItems(data.numOfCartItems);
         setCartDetails(data.data);
         setCartId(data.cartId);
-        setUserId(data.data.cartOwner);
+        //setUserId(data.data.cartOwner);
       }
       return data;
     } catch (error) {
@@ -96,7 +129,7 @@ export default function CartContextProvider({ children }) {
         setNumOfCartItems(0);
         setCartDetails(null);
         setCartId(null);
-        setUserId(data.data.cartOwner);
+        //setUserId(data.data.cartOwner);
       }
       return data;
     } catch (error) {
@@ -106,7 +139,10 @@ export default function CartContextProvider({ children }) {
   }
 
   async function handelePayment(shippingAddress, isOnline) {
+    
+    
     const API_URL = isOnline
+    
       ? `https://ecommerce.routemisr.com/api/v1/orders/checkout-session/${cartId}?url=http://localhost:5173`
       : `https://ecommerce.routemisr.com/api/v1/orders/${cartId}`;
     try {
@@ -127,11 +163,25 @@ export default function CartContextProvider({ children }) {
     }
   }
 
-  useEffect(() => {
-    authToken && getCartDetails();
-  }, [authToken]);
+useEffect(() => {
+  if (authToken) {// اول م اليوزر يفتح و يبقا في توكن هات الكارت تتحدث علطول
+    getCartDetails();
+  } else {//لو مفيش توكن يعني اليوزر مسجل خروج تفضي الكارت
+    setCartDetails(null);
+    setNumOfCartItems(0);
+    setCartId(null);
+  }
+}, [authToken]);
 
+   useEffect(() => {
+    console.log("🆔 Current userId in context:", userId);
+  }, [userId]);
 
+  console.log(userId);
+  console.log(authToken);
+
+  
+  
   return (
     <CartContext.Provider
       value={{
@@ -144,6 +194,7 @@ export default function CartContextProvider({ children }) {
         addToCart,
         getCartDetails,
         handelePayment,
+        
       }}
     >
       {children}

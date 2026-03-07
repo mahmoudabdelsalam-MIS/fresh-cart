@@ -31,10 +31,10 @@ export default function terms() {
 
             <div className='flex gap-3'>
               <div className='bg-orange-200 w-12 h-12 flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white rounded-2xl text-green-600'>
-              <i class="fa-solid text-2xl fa-file-contract"></i>
+              <i class="fa-solid text-2xl fa-handshake"></i>
               </div>
               <div>
-                <h4 className='text-green-600 font-bold uppercase text-xs'>Article 1</h4>
+                <h4 className='text-green-600 font-bold uppercase text-xs'>Article 2</h4>
                 <h2 className='font-bold text-xl'>Acceptance of Terms</h2>
               </div>
             </div>
@@ -61,20 +61,20 @@ export default function terms() {
 
             <div className='flex gap-3'>
               <div className='bg-orange-200 w-12 h-12 flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white rounded-2xl text-green-600'>
-              <i class="fa-solid text-2xl fa-file-contract"></i>
+              <i class="fa-solid text-2xl fa-user-check"></i>
               </div>
               <div>
-                <h4 className='text-green-600 font-bold uppercase text-xs'>Article 1</h4>
-                <h2 className='font-bold text-xl'>Acceptance of Terms</h2>
+                <h4 className='text-green-600 font-bold uppercase text-xs'>Article 2</h4>
+                <h2 className='font-bold text-xl'>User Eligibility</h2>
               </div>
             </div>
             <div className='mt-4 flex items-start '>
               <span className='text-sm font-bold text-green-600 bg-orange-200 px-2 py-0.5 rounded-md  flex-shrink-0'>1.1</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>By accessing or using the Service, you acknowledge that you have read, understood, and agree to be bound by these Terms.</p>
+              <p className='text-sm text-gray-600 font-semibold ml-3'>The Service is intended for users who are at least eighteen (18) years of age.  </p>
             </div>
             <div className='mt-4 flex items-start '>
               <span className='text-sm font-bold text-green-600 bg-orange-200 px-1 py-0.5 rounded-md flex-shrink-0'>1.2</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>If you do not agree to these Terms, you must not access or use the Service.</p>
+              <p className='text-sm text-gray-600 font-semibold ml-3'>By using the Service, you represent and warrant that you are of legal age to form a binding contract.</p>
             </div>
             <div className='mt-4 flex items-start '>
               <span className='text-sm font-bold text-green-600 bg-orange-200 px-1 py-0.5 rounded-md flex-shrink-0'>1.3</span>
@@ -91,24 +91,24 @@ export default function terms() {
 
             <div className='flex gap-3'>
               <div className='bg-orange-200 w-12 h-12 flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white rounded-2xl text-green-600'>
-              <i class="fa-solid text-2xl fa-file-contract"></i>
+              <i class="fa-solid text-2xl fa-id-card"></i>
               </div>
               <div>
-                <h4 className='text-green-600 font-bold uppercase text-xs'>Article 1</h4>
-                <h2 className='font-bold text-xl'>Acceptance of Terms</h2>
+                <h4 className='text-green-600 font-bold uppercase text-xs'>Article 3</h4>
+                <h2 className='font-bold text-xl'>Account Registration</h2>
               </div>
             </div>
             <div className='mt-4 flex items-start '>
               <span className='text-sm font-bold text-green-600 bg-orange-200 px-2 py-0.5 rounded-md  flex-shrink-0'>1.1</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>By accessing or using the Service, you acknowledge that you have read, understood, and agree to be bound by these Terms.</p>
+              <p className='text-sm text-gray-600 font-semibold ml-3'>You may be required to create an account to access certain features of the Service.</p>
             </div>
             <div className='mt-4 flex items-start '>
               <span className='text-sm font-bold text-green-600 bg-orange-200 px-1 py-0.5 rounded-md flex-shrink-0'>1.2</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>If you do not agree to these Terms, you must not access or use the Service.</p>
+              <p className='text-sm text-gray-600 font-semibold ml-3'>You agree to provide accurate, current, and complete information during registration.</p>
             </div>
             <div className='mt-4 flex items-start '>
               <span className='text-sm font-bold text-green-600 bg-orange-200 px-1 py-0.5 rounded-md flex-shrink-0'>1.3</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>We reserve the right to modify these Terms at any time, and such modifications shall be effective immediately upon posting.  </p>
+              <p className='text-sm text-gray-600 font-semibold ml-3'>You are solely responsible for maintaining the confidentiality of your account credentials.</p>
             </div>
             </div>
 
@@ -116,24 +116,24 @@ export default function terms() {
 
             <div className='flex gap-3'>
               <div className='bg-orange-200 w-12 h-12 flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white rounded-2xl text-green-600'>
-              <i class="fa-solid text-2xl fa-file-contract"></i>
+              <i class="fa-solid text-2xl fa-credit-card"></i>
               </div>
               <div>
-                <h4 className='text-green-600 font-bold uppercase text-xs'>Article 1</h4>
-                <h2 className='font-bold text-xl'>Acceptance of Terms</h2>
+                <h4 className='text-green-600 font-bold uppercase text-xs'>Article 4</h4>
+                <h2 className='font-bold text-xl'>Orders and Payments</h2>
               </div>
             </div>
             <div className='mt-4 flex items-start '>
               <span className='text-sm font-bold text-green-600 bg-orange-200 px-2 py-0.5 rounded-md  flex-shrink-0'>1.1</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>By accessing or using the Service, you acknowledge that you have read, understood, and agree to be bound by these Terms.</p>
+              <p className='text-sm text-gray-600 font-semibold ml-3'>All orders placed through the Service are subject to acceptance and availability.</p>
             </div>
             <div className='mt-4 flex items-start '>
               <span className='text-sm font-bold text-green-600 bg-orange-200 px-1 py-0.5 rounded-md flex-shrink-0'>1.2</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>If you do not agree to these Terms, you must not access or use the Service.</p>
+              <p className='text-sm text-gray-600 font-semibold ml-3'>Prices are subject to change without notice prior to order confirmation.</p>
             </div>
             <div className='mt-4 flex items-start '>
               <span className='text-sm font-bold text-green-600 bg-orange-200 px-1 py-0.5 rounded-md flex-shrink-0'>1.3</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>We reserve the right to modify these Terms at any time, and such modifications shall be effective immediately upon posting.  </p>
+              <p className='text-sm text-gray-600 font-semibold ml-3'>Payment must be made in full at the time of purchase through approved payment methods.</p>
             </div>
 
 
@@ -146,24 +146,24 @@ export default function terms() {
 
             <div className='flex gap-3'>
               <div className='bg-orange-200 w-12 h-12 flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white rounded-2xl text-green-600'>
-              <i class="fa-solid text-2xl fa-file-contract"></i>
+              <i class="fa-solid text-2xl fa-truck"></i>
               </div>
               <div>
-                <h4 className='text-green-600 font-bold uppercase text-xs'>Article 1</h4>
-                <h2 className='font-bold text-xl'>Acceptance of Terms</h2>
+                <h4 className='text-green-600 font-bold uppercase text-xs'>Article 5</h4>
+                <h2 className='font-bold text-xl'>Shipping and Delivery</h2>
               </div>
             </div>
             <div className='mt-4 flex items-start '>
               <span className='text-sm font-bold text-green-600 bg-orange-200 px-2 py-0.5 rounded-md  flex-shrink-0'>1.1</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>By accessing or using the Service, you acknowledge that you have read, understood, and agree to be bound by these Terms.</p>
+              <p className='text-sm text-gray-600 font-semibold ml-3'>Shipping times are estimates only and are not guaranteed.</p>
             </div>
             <div className='mt-4 flex items-start '>
               <span className='text-sm font-bold text-green-600 bg-orange-200 px-1 py-0.5 rounded-md flex-shrink-0'>1.2</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>If you do not agree to these Terms, you must not access or use the Service.</p>
+              <p className='text-sm text-gray-600 font-semibold ml-3'>Risk of loss and title for items purchased pass to you upon delivery to the carrier.</p>
             </div>
             <div className='mt-4 flex items-start '>
               <span className='text-sm font-bold text-green-600 bg-orange-200 px-1 py-0.5 rounded-md flex-shrink-0'>1.3</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>We reserve the right to modify these Terms at any time, and such modifications shall be effective immediately upon posting.  </p>
+              <p className='text-sm text-gray-600 font-semibold ml-3'>We are not responsible for delays caused by carriers, customs, or other factors beyond our control.</p>
             </div>
 
 
@@ -176,24 +176,24 @@ export default function terms() {
 
             <div className='flex gap-3'>
               <div className='bg-orange-200 w-12 h-12 flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white rounded-2xl text-green-600'>
-              <i class="fa-solid text-2xl fa-file-contract"></i>
+              <i class="fa-solid text-2xl fa-rotate-left"></i>
               </div>
               <div>
-                <h4 className='text-green-600 font-bold uppercase text-xs'>Article 1</h4>
-                <h2 className='font-bold text-xl'>Acceptance of Terms</h2>
+                <h4 className='text-green-600 font-bold uppercase text-xs'>Article 6</h4>
+                <h2 className='font-bold text-xl'>Returns and Refunds</h2>
               </div>
             </div>
             <div className='mt-4 flex items-start '>
               <span className='text-sm font-bold text-green-600 bg-orange-200 px-2 py-0.5 rounded-md  flex-shrink-0'>1.1</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>By accessing or using the Service, you acknowledge that you have read, understood, and agree to be bound by these Terms.</p>
+              <p className='text-sm text-gray-600 font-semibold ml-3'>Our return policy allows returns within 14 days of delivery for most items.</p>
             </div>
             <div className='mt-4 flex items-start '>
               <span className='text-sm font-bold text-green-600 bg-orange-200 px-1 py-0.5 rounded-md flex-shrink-0'>1.2</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>If you do not agree to these Terms, you must not access or use the Service.</p>
+              <p className='text-sm text-gray-600 font-semibold ml-3'>Products must be unused and in original packaging.</p>
             </div>
             <div className='mt-4 flex items-start '>
               <span className='text-sm font-bold text-green-600 bg-orange-200 px-1 py-0.5 rounded-md flex-shrink-0'>1.3</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>We reserve the right to modify these Terms at any time, and such modifications shall be effective immediately upon posting.  </p>
+              <p className='text-sm text-gray-600 font-semibold ml-3'>Refunds will be processed within 5-7 business days after receiving the returned item.</p>
             </div>
 
 
@@ -206,25 +206,19 @@ export default function terms() {
 
             <div className='flex gap-3'>
               <div className='bg-orange-200 w-12 h-12 flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white rounded-2xl text-green-600'>
-              <i class="fa-solid text-2xl fa-file-contract"></i>
+              <i class="fa-solid text-2xl fa-scale-balanced"></i>
               </div>
               <div>
-                <h4 className='text-green-600 font-bold uppercase text-xs'>Article 1</h4>
-                <h2 className='font-bold text-xl'>Acceptance of Terms</h2>
+                <h4 className='text-green-600 font-bold uppercase text-xs'>Article 7</h4>
+                <h2 className='font-bold text-xl'>Limitation of Liability</h2>
               </div>
             </div>
+
             <div className='mt-4 flex items-start '>
-              <span className='text-sm font-bold text-green-600 bg-orange-200 px-2 py-0.5 rounded-md  flex-shrink-0'>1.1</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>By accessing or using the Service, you acknowledge that you have read, understood, and agree to be bound by these Terms.</p>
+
+              <p className='text-sm text-gray-600 font-semibold ml-3'>To the maximum extent permitted by applicable law, FreshCart shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly.</p>
             </div>
-            <div className='mt-4 flex items-start '>
-              <span className='text-sm font-bold text-green-600 bg-orange-200 px-1 py-0.5 rounded-md flex-shrink-0'>1.2</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>If you do not agree to these Terms, you must not access or use the Service.</p>
-            </div>
-            <div className='mt-4 flex items-start '>
-              <span className='text-sm font-bold text-green-600 bg-orange-200 px-1 py-0.5 rounded-md flex-shrink-0'>1.3</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>We reserve the right to modify these Terms at any time, and such modifications shall be effective immediately upon posting.  </p>
-            </div>
+
 
 
 
@@ -236,25 +230,19 @@ export default function terms() {
 
             <div className='flex gap-3'>
               <div className='bg-orange-200 w-12 h-12 flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white rounded-2xl text-green-600'>
-              <i class="fa-solid text-2xl fa-file-contract"></i>
+              <i class="fa-solid text-2xl fa-envelope"></i>
               </div>
               <div>
-                <h4 className='text-green-600 font-bold uppercase text-xs'>Article 1</h4>
-                <h2 className='font-bold text-xl'>Acceptance of Terms</h2>
+                <h4 className='text-green-600 font-bold uppercase text-xs'>Article 8</h4>
+                <h2 className='font-bold text-xl'>Contact Us</h2>
               </div>
             </div>
             <div className='mt-4 flex items-start '>
-              <span className='text-sm font-bold text-green-600 bg-orange-200 px-2 py-0.5 rounded-md  flex-shrink-0'>1.1</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>By accessing or using the Service, you acknowledge that you have read, understood, and agree to be bound by these Terms.</p>
+
+              <p className='text-sm text-gray-600 font-semibold ml-3'>If you have any questions about these Terms, please contact us at <span className='text-orange-400'>support@freshcart.com</span> </p>
             </div>
-            <div className='mt-4 flex items-start '>
-              <span className='text-sm font-bold text-green-600 bg-orange-200 px-1 py-0.5 rounded-md flex-shrink-0'>1.2</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>If you do not agree to these Terms, you must not access or use the Service.</p>
-            </div>
-            <div className='mt-4 flex items-start '>
-              <span className='text-sm font-bold text-green-600 bg-orange-200 px-1 py-0.5 rounded-md flex-shrink-0'>1.3</span>
-              <p className='text-sm text-gray-600 font-semibold ml-3'>We reserve the right to modify these Terms at any time, and such modifications shall be effective immediately upon posting.  </p>
-            </div>
+
+
 
 
 

@@ -10,6 +10,7 @@ export default function AuthContextProvider({ children }) {
   useEffect(() => {
     if (localStorage.getItem("token")) {
       setAuthToken(localStorage.getItem("token")); // لو في قيمه ف التوكن خدها و حطها ف الset auth كدا لو عملت رفرش مش هي rest
+      
     }
   }, []);
 

@@ -5,6 +5,7 @@ import axios from 'axios'
 import useFetch from '../../hooks/useFetch'
 import useReactQuery from '../../hooks/useReactQuery'
 import { Link } from 'react-router-dom'
+import { motion, stagger } from "framer-motion";
 import PageHeader from '../PageHeader/PageHeader'
 
 export default function Brands() {
@@ -20,7 +21,7 @@ export default function Brands() {
      
     <div>
       <PageHeader
-      title='Top Brands'
+      title={"All Brands"}
       subTitle='Shop from your favorite brands'
       icon={<i class="fa-solid fa-tag"></i>}
       colors='bg-gradient-to-br from-violet-600 via-purple-500 to-purple-400'
@@ -46,16 +47,21 @@ export default function Brands() {
 
 
 
-              <div key={brand.id} className="group overflow-hidden mb-4 gap- px-4 space-y-4 duration-300 border-2 shadow-md hover:-translate-y-3 transition-all rounded-xl group">
+              <motion.div
+                    initial = {{ opacity:0}}
+                    whileInView={{ opacity:1}}
+                    transition={{duration:0.8}}
+                    viewport={{ once: true }}
+              key={brand.id} className="group overflow-hidden mb-4 gap- px-4 space-y-4 duration-300 border-2 shadow-md hover:-translate-y-3 transition-all rounded-xl group">
                 
                 <img className='w-full h-40  object-cover rounded-md mb-3' src={brand.image} alt={brand.name} />
 
                 
-                <p className='text-center mx-auto cursor-pointer'>{brand.name}</p>
+                <p className='text-center mx-auto cursor-pointer'></p>
                 <div className='flex justify-center items-center  text-white group-hover:text-blue-500 duration-300 translate-y-7 group-hover:translate-y-0 transition-all'>
                 <Link to={`/products?brand=${brand._id}`}  className=' text-blue-500 text-center py-2 font-bold text-xs'>View Products <i class="fa-solid fa-arrow-right"></i></Link>
                 </div>
-              </div>
+              </motion.div>
 
 
 
